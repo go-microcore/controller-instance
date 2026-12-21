@@ -20,18 +20,34 @@ import (
 	methodsmessv1a "go.microcore.dev/controller-instance/internal/adapter/inbound/messaging/handler/v1/methods"
 	controllerclientworker "go.microcore.dev/controller-sdk/client/worker"
 	actionsrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/actions/repository/postgres"
+	clusterendpointsrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/cluster_endpoints/repository/postgres"
+	clustersrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/clusters/repository/postgres"
+	corspoliciesrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/cors_policies/repository/postgres"
 	instancesrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/instances/repository/postgres"
+	listenersrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/listeners/repository/postgres"
 	methodsrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/methods/repository/postgres"
+	routesrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/routes/repository/postgres"
 	servicesrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/services/repository/postgres"
+	tlscertsrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/tls_certificates/repository/postgres"
+	tlsprofilesrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/tls_profiles/repository/postgres"
+	virtualhostsrepopostgresoa "go.microcore.dev/controller-service/pkg/adapter/outbound/virtual_hosts/repository/postgres"
 	xdsprojectionoa "go.microcore.dev/controller-service/pkg/adapter/outbound/xds/projection"
 	xdsreconcileroa "go.microcore.dev/controller-service/pkg/adapter/outbound/xds/reconciler"
 	xdssyncoa "go.microcore.dev/controller-service/pkg/adapter/outbound/xds/sync/redis"
 	instancesip "go.microcore.dev/controller-service/pkg/port/inbound/instances"
 	methodsip "go.microcore.dev/controller-service/pkg/port/inbound/methods"
 	actionsrepoop "go.microcore.dev/controller-service/pkg/port/outbound/actions/repository"
+	clusterendpointsrepoop "go.microcore.dev/controller-service/pkg/port/outbound/cluster_endpoints/repository"
+	clustersrepoop "go.microcore.dev/controller-service/pkg/port/outbound/clusters/repository"
+	corspoliciesrepoop "go.microcore.dev/controller-service/pkg/port/outbound/cors_policies/repository"
 	instancesrepoop "go.microcore.dev/controller-service/pkg/port/outbound/instances/repository"
+	listenersrepoop "go.microcore.dev/controller-service/pkg/port/outbound/listeners/repository"
 	methodsrepoop "go.microcore.dev/controller-service/pkg/port/outbound/methods/repository"
+	routesrepoop "go.microcore.dev/controller-service/pkg/port/outbound/routes/repository"
 	servicesrepoop "go.microcore.dev/controller-service/pkg/port/outbound/services/repository"
+	tlscertsrepoop "go.microcore.dev/controller-service/pkg/port/outbound/tls_certificates/repository"
+	tlsprofilesrepoop "go.microcore.dev/controller-service/pkg/port/outbound/tls_profiles/repository"
+	virtualhostsrepoop "go.microcore.dev/controller-service/pkg/port/outbound/virtual_hosts/repository"
 	xdsprojectionop "go.microcore.dev/controller-service/pkg/port/outbound/xds/projection"
 	xdsreconcilerop "go.microcore.dev/controller-service/pkg/port/outbound/xds/reconciler"
 	xdssyncop "go.microcore.dev/controller-service/pkg/port/outbound/xds/sync"
@@ -90,6 +106,14 @@ func Init(ctx context.Context, opts *Options) (*Server, error) {
 		newActionsRepositoryOutboundAdapter,
 		newInstancesRepositoryOutboundAdapter,
 		newMethodsRepositoryOutboundAdapter,
+		newListenersRepositoryOutboundAdapter,
+		newTLSCertificatesRepositoryOutboundAdapter,
+		newTLSProfilesRepositoryOutboundAdapter,
+		newClusterEndpointsRepositoryOutboundAdapter,
+		newClustersRepositoryOutboundAdapter,
+		newCORSPoliciesRepositoryOutboundAdapter,
+		newRoutesRepositoryOutboundAdapter,
+		newVirtualHostsRepositoryOutboundAdapter,
 		newXDSProjectionOutboundAdapter,
 		newXDSReconcilerOutboundAdapter,
 		newXDSSyncOutboundAdapter,
@@ -546,19 +570,148 @@ func newMethodsRepositoryOutboundAdapter(
 	return adapter, nil
 }
 
+func newListenersRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (listenersrepoop.Repository, error) {
+	adapter, err := listenersrepopostgresoa.Init(
+		&listenersrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init listeners repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newTLSCertificatesRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (tlscertsrepoop.Repository, error) {
+	adapter, err := tlscertsrepopostgresoa.Init(
+		&tlscertsrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init tls certificates repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newTLSProfilesRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (tlsprofilesrepoop.Repository, error) {
+	adapter, err := tlsprofilesrepopostgresoa.Init(
+		&tlsprofilesrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init tls profiles repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newClusterEndpointsRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (clusterendpointsrepoop.Repository, error) {
+	adapter, err := clusterendpointsrepopostgresoa.Init(
+		&clusterendpointsrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init cluster endpoints repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newClustersRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (clustersrepoop.Repository, error) {
+	adapter, err := clustersrepopostgresoa.Init(
+		&clustersrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init clusters repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newCORSPoliciesRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (corspoliciesrepoop.Repository, error) {
+	adapter, err := corspoliciesrepopostgresoa.Init(
+		&corspoliciesrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init cors policies repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newRoutesRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (routesrepoop.Repository, error) {
+	adapter, err := routesrepopostgresoa.Init(
+		&routesrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init routes repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
+func newVirtualHostsRepositoryOutboundAdapter(
+	postgresManager postgres.Manager,
+) (virtualhostsrepoop.Repository, error) {
+	adapter, err := virtualhostsrepopostgresoa.Init(
+		&virtualhostsrepopostgresoa.Options{
+			PostgresManager: postgresManager,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("init virtual hosts repository outbound adapter: %w", err)
+	}
+	return adapter, nil
+}
+
 func newXDSProjectionOutboundAdapter(
 	instancesRepository instancesrepoop.Repository,
+	listenersRepository listenersrepoop.Repository,
+	tlsCertificatesRepository tlscertsrepoop.Repository,
+	tlsProfilesRepository tlsprofilesrepoop.Repository,
+	clusterEndpointsRepository clusterendpointsrepoop.Repository,
+	clustersRepository clustersrepoop.Repository,
+	corsPoliciesRepository corspoliciesrepoop.Repository,
+	routesRepository routesrepoop.Repository,
+	virtualHostsRepository virtualhostsrepoop.Repository,
 	xdsCache xdscache.SnapshotCache,
 ) (xdsprojectionop.Projection, error) {
 	adapter, err := xdsprojectionoa.Init(
 		&xdsprojectionoa.Options{
-			InstancesRepository: instancesRepository,
-			Snapshot:            xdsCache,
+			InstancesRepository:        instancesRepository,
+			ListenersRepository:        listenersRepository,
+			TLSCertificatesRepository:  tlsCertificatesRepository,
+			TLSProfilesRepository:      tlsProfilesRepository,
+			ClusterEndpointsRepository: clusterEndpointsRepository,
+			ClustersRepository:         clustersRepository,
+			CORSPoliciesRepository:     corsPoliciesRepository,
+			RoutesRepository:           routesRepository,
+			VirtualHostsRepository:     virtualHostsRepository,
+			Snapshot:                   xdsCache,
 		},
 	)
 	if err != nil {
 		return nil, fmt.Errorf("init xds projection outbound adapter: %w", err)
 	}
+
 	return adapter, nil
 }
 

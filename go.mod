@@ -20,7 +20,7 @@ require (
 	github.com/vmihailenco/msgpack v4.0.4+incompatible
 	go.microcore.dev/controller-contract v1.2.0
 	go.microcore.dev/controller-sdk v1.0.0-rc.6
-	go.microcore.dev/controller-service v1.0.0-rc.6
+	go.microcore.dev/controller-service v1.0.0-rc.7
 	go.microcore.dev/runtime v1.0.0-beta.2
 	golang.org/x/term v0.45.0
 	google.golang.org/grpc v1.81.1
@@ -198,6 +198,7 @@ require (
 	github.com/ldez/tagliatelle v0.7.2 // indirect
 	github.com/ldez/usetesting v0.5.0 // indirect
 	github.com/leonklingele/grouper v1.1.2 // indirect
+	github.com/lib/pq v1.12.3 // indirect
 	github.com/lithammer/shortuuid/v3 v3.0.7 // indirect
 	github.com/lmittmann/tint v1.1.3 // indirect
 	github.com/lucasb-eyer/go-colorful v1.2.0 // indirect
